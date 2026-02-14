@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Didi</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="icon" href="images/icons8-heart-642.png" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hubballi&family=Monsieur+La+Doulaise&family=Nothing+You+Could+Do&family=Rouge+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Happy Valentines day to you!</h1>
+        <div class="hey">
+
+            <!-- Envelope -->
+            <div class="valentines" id="package">
+                
+                <div class="package">
+                    <div class="envelope" >
+                        <a href="#" class="letter" id="letter">
+                            <p><b  style="color: rgb(150, 88, 92);">Hey Tj!</b> <br><small>click to read</small></p>     
+                        </a>
+                    </div>
+                    <div class="envelope_bottom"></div>
+                </div>
+    
+                <div class="shadow"></div>
+            </div>
+        </div>
+
+        <div class="actual-letter letter " id="actual_letter">
+            
+            <p id="message">Hi... i'm so excited to finally tell you how i feel about you constructively.
+            <br>As you already know i love you alot T and i'm going to let you in a little on why. If someone asked me what i love the most about you, it'll be intentionality, and this is my biggest why. when you came to my work place with that necklace, that was so intentional and when i couldn't get those crocs anymore and you went behind my back to get it as a surprise that was also intentional too, also how you just meticulously plan the delicate things that concern me and make life so easy for me. I love you bae.
+            <br>The next on my list is the friend i have in you, the comfort you bring and then the mutual understanding we come to even after our numerous fights. Also, how you were present for my mini defense was such a candid moment, you showed up ready and excited and how you just effortlessly fill in the role of a friend, not a boyfriend, a friend and my support system, i love T.
+            <br>And then comes next is how genuine and true you are and how loud you are about how you feel about me. If something is black you'll say it's black and if it's blue you'll say it's blue, you put effort into this and from here you gained my trust and made me fall deeply in love you Oghenetejiri, when you tell me you love me more i don't second guess it because of this. 
+            <br>This leads to the next thing on my list, your consistency, for this one i wouldn't give you 100% but you deserve a strong 99.9 % for all the times you put in effort over and over again to make this work. You're also consistent with helping me do the littlest things too like carrying my bag, asking for my opinion, being a gentleman and being present. i love a particular genuine smile you give when you're with me and how i can see how much you love me when i look at you. I love the entirety of you and how you're graceful and you don't even know it, i love the emotional part of you and everything else about you. i love you so much my baby and i'm glad i met you, i'm glad our very separate worlds collided and became this very beautiful thing we have. I love you.
+            </p>
+
+            <div id="receipt"></div>
+            
+            <div class="buttons">
+                <button type="button" onclick="mainStuff(1)">Reveal Surprise</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let package = document.getElementById('package');
+            let letter = document.getElementById('letter');
+            let clicked = false;
+            let actual = document.getElementById('actual_letter');
+            let choices = document.querySelector('.buttons');
+            let msg = document.getElementById('message');
+    
+            package.addEventListener('click', () => {
+                letter.classList.add('reveal');
+                clicked = true;
+            });
+    
+            letter.addEventListener('click', () => {
+                if (clicked) {
+                    actual.classList.add('show');
+                    document.querySelector('body').style.overflow = 'scroll'
+                    msg.innerHTML = `Hi... i'm so excited to finally tell you how i feel about you constructively.
+            <br>As you already know i love you alot T and i'm going to let you in a little on why. If someone asked me what i love the most about you, it'll be intentionality, and this is my biggest why. when you came to my work place with that necklace, that was so intentional and when i couldn't get those crocs anymore and you went behind my back to get it as a surprise that was also intentional too, also how you just meticulously plan the delicate things that concern me and make life so easy for me. I love you bae.
+            <br>The next on my list is the friend i have in you, the comfort you bring and then the mutual understanding we come to even after our numerous fights. Also, how you were present for my mini defense was such a candid moment, you showed up ready and excited and how you just effortlessly fill in the role of a friend, not a boyfriend, a friend and my support system, i love T.
+            <br>And then comes next is how genuine and true you are and how loud you are about how you feel about me. If something is black you'll say it's black and if it's blue you'll say it's blue, you put effort into this and from here you gained my trust and made me fall deeply in love you Oghenetejiri, when you tell me you love me more i don't second guess it because of this. 
+            <br>This leads to the next thing on my list, your consistency, for this one i wouldn't give you 100% but you deserve a strong 99.9 % for all the times you put in effort over and over again to make this work. You're also consistent with helping me do the littlest things too like carrying my bag, asking for my opinion, being a gentleman and being present. i love a particular genuine smile you give when you're with me and how i can see how much you love me when i look at you. I love the entirety of you and how you're graceful and you don't even know it, i love the emotional part of you and everything else about you. i love you so much my baby and i'm glad i met you, i'm glad our very separate worlds collided and became this very beautiful thing we have. I love you.`
+                    clicked = false;
+                }
+            });
+    
+            // Fix: Now we can access this function globally
+        });
+    
+        function mainStuff(p) {
+            let msg = document.getElementById('message');
+            let choices = document.querySelector('.buttons');
+    
+            if(p === 0){
+                msg.innerHTML = `Ohh well... Though sad can't blame you  🤧. But do tell me though... I want to know <br>~Didi 😎`;
+            }
+            else if(p === 1){
+                msg.innerHTML = `Here is your surpriseeee!`
+
+            }
+            
+            choices.innerHTML = `<button id="close">Close</button>`;
+    
+            document.getElementById('close').addEventListener('click', () => {
+                document.getElementById('actual_letter').classList.remove('show');
+                document.getElementById('letter').classList.remove('reveal');
+                choices.innerHTML = `
+                <button type="button" onclick="mainStuff(1)">Yes</button>
+                <button type="button" onclick="mainStuff(0)">No</button>
+                `
+                
+                document.querySelector('body').style.overflow = 'hidden'
+            
+                
+            });
+        }
+    </script>
+    
+</body>
+</html>
