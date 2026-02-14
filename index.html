@@ -91,7 +91,8 @@
             }
             else if(p === 1){
                 msg.innerHTML = `Here is your surpriseeee!`
-
+                receipt = document.getElementById('receipt');
+                receipt.classList.add('show-receipt');
             }
             
             choices.innerHTML = `<button id="close">Close</button>`;
@@ -103,6 +104,8 @@
                 <button type="button" onclick="mainStuff(1)">Yes</button>
                 <button type="button" onclick="mainStuff(0)">No</button>
                 `
+                receipt = document.getElementById('receipt');
+                receipt.classList.remove('show-receipt');
                 
                 document.querySelector('body').style.overflow = 'hidden'
             
